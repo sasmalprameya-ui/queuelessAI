@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queueless AI - Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<div class="phone-container">
+
+    <!-- Greeting Section -->
+    <div class="greeting-section">
+        <h2>👋 Good Morning, Prameya</h2>
+        <p>Welcome to Queueless AI</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-container">
+        <button class="tab active" id="appointmentTab">
+            Appointments
+        </button>
+
+        <button class="tab" id="labTab">
+            Lab Tests
+        </button>
+    </div>
+
+    <!-- Appointment Section -->
+    <div id="appointments">
+
+        <h3>Today's Appointments</h3>
+
+        <div class="card">
+
+            <div class="card-header">
+                <span class="icon">🩺</span>
+                <span class="title">Cardiology</span>
+            </div>
+
+            <p class="doctor">Dr. A. Sharma</p>
+
+            <p class="time">🕘 09:30 AM</p>
+
+            <form action="/queue" method="GET">
+    <button type="submit" class="join-btn">
+        Join Queue
+    </button>
+</form>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-header">
+                <span class="icon">🩺</span>
+                <span class="title">Dermatology</span>
+            </div>
+
+            <p class="doctor">Dr. R. Roy</p>
+
+            <p class="time">🕚 11:00 AM</p>
+
+            <form action="/queue" method="GET">
+    <button type="submit" class="join-btn">
+        Join Queue
+    </button>
+</form>
+
+        </div>
+
+    </div>
+
+    <!-- Lab Test Section -->
+    <div id="labtests" style="display:none;">
+
+        <h3>Today's Lab Tests</h3>
+
+        <div class="card">
+
+            <div class="card-header">
+                <span class="icon">🧪</span>
+                <span class="title">Blood Test</span>
+            </div>
+
+            <p class="doctor">Central Laboratory</p>
+
+            <p class="time">🕗 08:30 AM</p>
+
+            <form action="/queue" method="GET">
+    <button type="submit" class="join-btn">
+        Join Queue
+    </button>
+</form>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-header">
+                <span class="icon">🧪</span>
+                <span class="title">MRI Scan</span>
+            </div>
+
+            <p class="doctor">Radiology Department</p>
+
+            <p class="time">🕙 10:30 AM</p>
+
+            <form action="/queue" method="GET">
+    <button type="submit" class="join-btn">
+        Join Queue
+    </button>
+</form>
+
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+
+        <div class="nav-item active">
+            🏠
+            <span>Home</span>
+        </div>
+
+        <div class="nav-item">
+            🎫
+            <span>Live Queue</span>
+        </div>
+
+        <div class="nav-item">
+            🖥️
+            <span>Reception</span>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

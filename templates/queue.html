@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Queueless AI - Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/queue.css') }}">
+</head>
+<body>
+
+<div class="phone-container">
+
+    <!-- Greeting Section -->
+    <div class="greeting-section">
+        <h2>📋Today's Journey</h2>
+        <p>Track your appointments and tests</p>
+    </div>
+    <main>
+
+
+<!-- Consultation Card -->
+<div class="journey-card consultation">
+
+    <div class="card-header">
+        <span class="icon">🩺</span>
+
+        <div>
+            <h3>General Physician Consultation</h3>
+            <p>Dr. Raj Sharma</p>
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <p><strong>Time:</strong> 09:30 AM</p>
+
+        <div class="status waiting">
+            🟡 Waiting
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Lab Test Card -->
+<div class="journey-card lab">
+
+    <div class="card-header">
+        <span class="icon">🧪</span>
+
+        <div>
+            <h3>Complete Blood Count (CBC)</h3>
+            <p>Central Laboratory</p>
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <p><strong>Time:</strong> 10:15 AM</p>
+
+        <div class="status your-turn">
+            🔵 Your Turn
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Consultation Completed -->
+<div class="journey-card consultation">
+
+    <div class="card-header">
+        <span class="icon">🩺</span>
+
+        <div>
+            <h3>Orthopedic Consultation</h3>
+            <p>Dr. Neha Mehta</p>
+        </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <p><strong>Time:</strong> 11:30 AM</p>
+
+        <div class="status completed">
+            ✅ Consultation Complete
+        </div>
+
+    </div>
+
+</div>
+
+
+
+    </main>
+
+
+
+     <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+
+        <div class="nav-item ">
+            🏠
+            <span>Home</span>
+        </div>
+
+        <div class="nav-item active">
+            🎫
+            <span>Live Queue</span>
+        </div>
+
+        <div class="nav-item">
+            🖥️
+            <span>Reception</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>
