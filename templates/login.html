@@ -21,12 +21,13 @@
             Let's get you started
         </p>
 
-        <form action="/dashboard" method="GET">
+        <form action="/verify-otp" method="POST">
 
             <label for="fullname">Full Name</label>
             <input
                 type="text"
                 id="fullname"
+                name="fullname"
                 placeholder="Enter your full name"
                 required
             >
@@ -65,19 +66,23 @@
                 <input
                     type="tel"
                     id="phone"
+                    name="phone"
                     placeholder="Enter phone number"
                     required
                 >
-
-                <button type="button">
-                    Send OTP
-                </button>
+            <p id="demoOtp" style="color:green; font-weight:bold; margin-top:10px;"></p>
+        <button
+    type="button"
+    id="sendOtpBtn">
+    Send OTP
+</button>
             </div>
 
             <label for="phoneotp">Phone OTP</label>
             <input
                 type="text"
                 id="phoneotp"
+                name="phoneotp"
                 placeholder="Enter OTP"
                 required
             >

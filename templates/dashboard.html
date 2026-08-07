@@ -32,44 +32,46 @@
     <div id="appointments">
 
         <h3>Today's Appointments</h3>
-
+        {% for appointment in appointments %}
+        {% if appointment["type"] == "Appointment" %}
         <div class="card">
 
             <div class="card-header">
                 <span class="icon">🩺</span>
-                <span class="title">Cardiology</span>
+                <span class="title">{{ appointment["department_name"] }}</span>
             </div>
 
-            <p class="doctor">Dr. A. Sharma</p>
+            <p class="doctor">{{ appointment["doctor_name"] }}</p>
 
-            <p class="time">🕘 09:30 AM</p>
+            <p class="time">⏰{{ appointment["appointment_time"] }}</p>
 
             <form action="/queue" method="GET">
+
+    <input
+        type="hidden"
+        name="appointment_id"
+        value="{{ appointment['appointment_id'] }}">
+
+    {% if appointment["status"] == "Joined" %}
+
+    <button type="button" class="join-btn" disabled>
+        ✓ Queue Joined
+    </button>
+
+    {% else %}
+
     <button type="submit" class="join-btn">
         Join Queue
     </button>
+
+    {% endif %}
+
 </form>
 
         </div>
 
-        <div class="card">
-
-            <div class="card-header">
-                <span class="icon">🩺</span>
-                <span class="title">Dermatology</span>
-            </div>
-
-            <p class="doctor">Dr. R. Roy</p>
-
-            <p class="time">🕚 11:00 AM</p>
-
-            <form action="/queue" method="GET">
-    <button type="submit" class="join-btn">
-        Join Queue
-    </button>
-</form>
-
-        </div>
+        {%endif%}
+        {% endfor %}
 
     </div>
 
@@ -77,44 +79,49 @@
     <div id="labtests" style="display:none;">
 
         <h3>Today's Lab Tests</h3>
-
+        {% for appointment in appointments %}
+{% if appointment["type"] == "Lab" %}
         <div class="card">
 
             <div class="card-header">
                 <span class="icon">🧪</span>
-                <span class="title">Blood Test</span>
+                <span class="title">{{ appointment["department_name"] }}</span>
             </div>
 
-            <p class="doctor">Central Laboratory</p>
+            <p class="doctor">{{ appointment["doctor_name"] }}</p>
 
-            <p class="time">🕗 08:30 AM</p>
+            <p class="time">⏰ {{ appointment["appointment_time"] }}</p>
 
             <form action="/queue" method="GET">
+
+    <input
+        type="hidden"
+        name="appointment_id"
+        value="{{ appointment['appointment_id'] }}">
+
+    {% if appointment["status"] == "Joined" %}
+
+    <button type="button" class="join-btn" disabled>
+        ✓ Queue Joined
+    </button>
+
+    {% else %}
+
     <button type="submit" class="join-btn">
         Join Queue
     </button>
+
+    {% endif %}
+
 </form>
 
-        </div>
+       </div>
+       {%endif%}
+        {% endfor %}
+    
+        
 
-        <div class="card">
-
-            <div class="card-header">
-                <span class="icon">🧪</span>
-                <span class="title">MRI Scan</span>
-            </div>
-
-            <p class="doctor">Radiology Department</p>
-
-            <p class="time">🕙 10:30 AM</p>
-
-            <form action="/queue" method="GET">
-    <button type="submit" class="join-btn">
-        Join Queue
-    </button>
-</form>
-
-        </div>
+        
 
     </div>
 
@@ -126,10 +133,10 @@
             <span>Home</span>
         </div>
 
-        <div class="nav-item">
-            🎫
-            <span>Live Queue</span>
-        </div>
+        <a href="/queue?appointment_id=1" class="nav-item active">
+    🎫
+    <span>Live Queue</span>
+</a>
 
         <div class="nav-item">
             🖥️

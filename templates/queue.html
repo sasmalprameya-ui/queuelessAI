@@ -21,78 +21,37 @@
 
 <!-- Consultation Card -->
 <div class="journey-card consultation">
+    {% for queue in joined_queues %}
 
     <div class="card-header">
         <span class="icon">🩺</span>
 
         <div>
-            <h3>General Physician Consultation</h3>
-            <p>Dr. Raj Sharma</p>
+            <h3>{{ queue["department_name"] }}</h3>
+            <p>{{ queue["appointment_type"] }}</p>
         </div>
 
     </div>
 
     <div class="card-body">
 
-        <p><strong>Time:</strong> 09:30 AM</p>
+    <p><strong>Time:</strong> {{ queue["appointment_time"] }}</p>
 
-        <div class="status waiting">
-            🟡 Waiting
-        </div>
+    <p><strong>Queue Number:</strong> {{ queue["queue_number"] }}</p>
 
+    <p><strong>People Ahead:</strong> {{ queue["people_ahead"] }}</p>
+
+    <p><strong>Estimated Wait:</strong> {{ queue["people_ahead"] * queue["average_time"] }} minutes</p>
+    <div class="status waiting">
+        🟡 Waiting
     </div>
+ {% endfor %}
 
 </div>
 
-<!-- Lab Test Card -->
-<div class="journey-card lab">
-
-    <div class="card-header">
-        <span class="icon">🧪</span>
-
-        <div>
-            <h3>Complete Blood Count (CBC)</h3>
-            <p>Central Laboratory</p>
-        </div>
-
-    </div>
-
-    <div class="card-body">
-
-        <p><strong>Time:</strong> 10:15 AM</p>
-
-        <div class="status your-turn">
-            🔵 Your Turn
-        </div>
-
-    </div>
 
 </div>
 
-<!-- Consultation Completed -->
-<div class="journey-card consultation">
-
-    <div class="card-header">
-        <span class="icon">🩺</span>
-
-        <div>
-            <h3>Orthopedic Consultation</h3>
-            <p>Dr. Neha Mehta</p>
-        </div>
-
-    </div>
-
-    <div class="card-body">
-
-        <p><strong>Time:</strong> 11:30 AM</p>
-
-        <div class="status completed">
-            ✅ Consultation Complete
-        </div>
-
-    </div>
-
-</div>
 
 
 
@@ -103,10 +62,10 @@
      <!-- Bottom Navigation -->
     <div class="bottom-nav">
 
-        <div class="nav-item ">
-            🏠
-            <span>Home</span>
-        </div>
+        <a href="/dashboard" class="nav-item">
+    🏠
+    <span>Home</span>
+</a>
 
         <div class="nav-item active">
             🎫

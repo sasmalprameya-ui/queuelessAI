@@ -13,13 +13,20 @@ def splash():
 def login():
     return render_template("login.html")
 
-@app.route("/dashboard")
-def dashboard():
-    return render_template("dashboard.html")
+#@app.route("/dashboard")
+#def dashboard():
+   # return render_template("dashboard.html")
 
 from routes.queue_routes import queue_bp
 
-app.register_blueprint(queue_bp)        
+app.register_blueprint(queue_bp)  
+
+from routes.auth import auth_bp
+
+app.register_blueprint(auth_bp)
+
+from routes.dashboard import dashboard_bp
+app.register_blueprint(dashboard_bp)
 
 
 if __name__ == "__main__":

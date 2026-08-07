@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+.env
+
+# VS Code
+.vscode/
+
+# SQLite Database
+database/hospital.db
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+routes/__pycache__/queue_routes.cpython-310.pyc
+
+database/hospital_backup.db
